@@ -14,11 +14,13 @@ import fireSmartDemo1 from '../assets/images/FireSmart3.mp4';
 import fireSmartDemo2 from '../assets/images/FireSmart4.mp4';
 import fireSmartDemo3 from '../assets/images/FireSmart5.mp4';
 import fireSmartSchematic from '../assets/images/project_firesmart_iot_1793122427775.jpg';
+import fireSmartLiveDemoCover from '../assets/images/firesmart_live_demo_cover.jpg';
 
 // Core portfolio & project images
 import heroAvatar from '../assets/images/jaspher_hero_avatar_1793122427057.jpg';
 import projectNasaCover from '../assets/images/project_nasa_spaceapps_1793122428807.jpg';
 import projectHotelCover from '../assets/images/project_hotel_mgmt_1793122429303.jpg';
+import projectTraceCover from '../assets/images/project_trace_archive.jpg';
 
 export const personalInfo: PersonalInfo = {
   name: 'Jaspher Arota',
@@ -147,7 +149,7 @@ export const projectsData: Project[] = [
       'Web Dashboard',
       'REST Protocol'
     ],
-    image: fireSmartSchematic,
+    image: fireSmartLiveDemoCover,
     githubUrl: 'https://github.com/jaspherarota/fire-smart',
     isFeatured: true,
     role: 'Lead System Developer & Hardware Prototyper',
@@ -224,6 +226,49 @@ export const projectsData: Project[] = [
         fileSize: '763 KB',
         caption: 'IoT sensor node architecture, pinout schematic, and real-time client monitoring dashboard connection concept.'
       }
+    ]
+  },
+  {
+    id: 'trace-archive',
+    title: 'TRACE',
+    subtitle: 'Transcript & Record Archival and Cataloguing Engine',
+    category: 'Full-Stack',
+    status: 'In Progress',
+    description:
+      'Secure, role-controlled archival platform for a Junior High School Registrar’s Office, built to catalog decades of student records and trace every digital entry back to its physical original.',
+    longDescription:
+      'TRACE (Transcript and Record Archival and Cataloguing Engine) is an authenticated internal system for the Junior High School Registrar’s Office. It is designed to digitize, organize, search, preserve, and retrieve historical student records — including incomplete records from the 1980s and 1990s — while maintaining a clear path back to every physical original. Phase 1 delivers the secure foundation: real Supabase authentication, session restoration, protected and role-gated routes, a role-aware application shell, an administrator-only staff directory and audit trail, and a readiness dashboard driven by live database checks. Later phases extend the system with the student archive, smart search, document digitization, physical locator, retrieval requests, and reporting modules.',
+    problemSolved:
+      'Historical student records are spread across aging cabinets, folders, and incomplete indexes, making retrieval slow and prone to loss. TRACE centralizes discovery and accountability while preserving the link to the physical source and restricting access to authorized Registrar personnel.',
+    keyFeatures: [
+      'Real Supabase email/password authentication with session restore and sign-out',
+      'Role-aware navigation for Administrator, Registrar, and Digitization Staff',
+      'Protected routes plus an explicit access-blocked screen for inactive accounts',
+      'Administrator-only staff directory and audit trail enforced with PostgreSQL RLS',
+      'Readiness dashboard driven by real environment, profile, and schema checks',
+      'Responsive app shell with collapsible sidebar, mobile drawer, and Ctrl/Cmd+K command palette'
+    ],
+    techStack: [
+      'React 19',
+      'TypeScript',
+      'Vite',
+      'Tailwind CSS v4',
+      'Supabase (PostgreSQL, Auth, RLS)',
+      'React Router v7',
+      'React Hook Form + Zod'
+    ],
+    image: projectTraceCover,
+    githubUrl: 'https://github.com/jaspheraruta-a11y/TRACE',
+    liveUrl: 'https://tracev100.vercel.app/',
+    isFeatured: true,
+    role: 'Full-Stack Developer & System Designer',
+    timeline: 'Phase 1 Complete · Live Deployment',
+    architectureHighlights: [
+      'AuthContext resolves the session and staff profile while PostgreSQL RLS remains the authorization authority',
+      'UI components never talk to the database directly for permission decisions',
+      'Audit events are written by security-definer functions, not client-side inserts',
+      'Private Supabase Storage planned for scanned records with short-expiry signed URLs',
+      'Service-role credentials kept out of the client bundle at all times'
     ]
   },
   {

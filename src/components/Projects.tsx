@@ -18,13 +18,13 @@ export const Projects: React.FC = () => {
   const getStatusColor = (status: Project['status']) => {
     switch (status) {
       case 'Completed Prototype':
-        return 'text-emerald-400 border-emerald-500/30 bg-emerald-950/40';
+        return 'text-emerald-400 border-emerald-500/40 bg-emerald-950/85';
       case 'In Progress':
-        return 'text-sky-300 border-sky-500/30 bg-sky-950/40';
+        return 'text-sky-300 border-sky-500/40 bg-sky-950/85';
       case 'Concept':
-        return 'text-amber-300 border-amber-500/30 bg-amber-950/40';
+        return 'text-amber-300 border-amber-500/40 bg-amber-950/85';
       case 'Hardware Prototype':
-        return 'text-cyan-300 border-cyan-500/30 bg-cyan-950/40';
+        return 'text-cyan-300 border-cyan-500/40 bg-cyan-950/85';
       default:
         return 'text-slate-300 border-slate-700 bg-slate-800';
     }
@@ -107,7 +107,7 @@ export const Projects: React.FC = () => {
                 {/* Status indicator (Unboxed text with subtle border container) */}
                 <div className="absolute top-3 right-3">
                   <span
-                    className={`inline-flex items-center px-2.5 py-0.5 rounded text-[11px] font-mono font-medium border ${getStatusColor(
+                    className={`inline-flex items-center px-2.5 py-0.5 rounded text-[11px] font-mono font-medium border backdrop-blur-sm shadow-sm ${getStatusColor(
                       project.status
                     )}`}
                   >
@@ -165,19 +165,36 @@ export const Projects: React.FC = () => {
                       <span>View Details</span>
                     </button>
 
-                    {project.githubUrl ? (
-                      <a
-                        href={project.githubUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="p-1.5 text-slate-400 hover:text-white hover:bg-slate-800 rounded-md transition-colors"
-                        title="GitHub Repository"
-                      >
-                        <Github className="w-4 h-4" />
-                      </a>
-                    ) : (
-                      <span className="text-[11px] text-slate-500 font-mono">Verified Specs</span>
-                    )}
+                    <div className="flex items-center gap-1.5">
+                      {project.githubUrl && (
+                        <a
+                          href={project.githubUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="p-1.5 text-slate-400 hover:text-white hover:bg-slate-800 rounded-md transition-colors"
+                          title="GitHub Repository"
+                        >
+                          <Github className="w-4 h-4" />
+                        </a>
+                      )}
+
+                      {project.liveUrl && (
+                        <a
+                          href={project.liveUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-semibold text-cyan-300 bg-cyan-950/40 hover:bg-cyan-900/50 border border-cyan-800/50 rounded-lg transition-colors"
+                          title="Open Live Site"
+                        >
+                          <span>Live</span>
+                          <ArrowUpRight className="w-3.5 h-3.5" />
+                        </a>
+                      )}
+
+                      {!project.githubUrl && !project.liveUrl && (
+                        <span className="text-[11px] text-slate-500 font-mono">Verified Specs</span>
+                      )}
+                    </div>
                   </div>
                 </div>
               </div>
