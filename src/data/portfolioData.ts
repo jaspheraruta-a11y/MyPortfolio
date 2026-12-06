@@ -22,6 +22,12 @@ import projectNasaCover from '../assets/images/project_nasa_spaceapps_1793122428
 import projectHotelCover from '../assets/images/project_hotel_mgmt_1793122429303.jpg';
 import projectTraceCover from '../assets/images/project_trace_archive.jpg';
 
+// Honyaki restaurant platform screenshots
+import projectHonyakiHome from '../assets/images/project_honyaki_home.png';
+import projectHonyakiMenu from '../assets/images/project_honyaki_menu.png';
+import projectHonyakiReservations from '../assets/images/project_honyaki_reservations.png';
+import projectHonyakiAdmin from '../assets/images/project_honyaki_admin.png';
+
 export const personalInfo: PersonalInfo = {
   name: 'Jaspher Arota',
   title: 'Web Developer | Full-Stack Developer | UI/UX Enthusiast',
@@ -30,7 +36,7 @@ export const personalInfo: PersonalInfo = {
     'I specialize in engineering full-stack web applications, intuitive user interfaces, and hardware-integrated IoT prototypes. Passionate about turning complex real-world requirements into clean, resilient, and performant digital products.',
   aboutParagraphs: [
     'I am a full-stack web developer and IoT prototyping enthusiast dedicated to building practical, reliable digital solutions. My work bridges intuitive front-end interfaces with robust backend logic and embedded hardware systems.',
-    'Whether developing multi-role management dashboards, real-time IoT monitoring alerts, or responsive modern client portals, I focus on pragmatic software architecture, clean code standards, and seamless user experiences.',
+    'Whether developing multi-role management dashboards, restaurant ordering and reservation platforms, real-time IoT monitoring alerts, or responsive modern client portals, I focus on pragmatic software architecture, clean code standards, and seamless user experiences.',
     'I continuously experiment with modern web frameworks, sensor-driven microcontroller integrations (ESP32/IoT), and data systems. I am open to freelance contracts, client web solutions, and collaborative software projects.'
   ],
   location: 'Philippines (Available for Remote Work Globally)',
@@ -79,6 +85,7 @@ export const skillsData: SkillCategory[] = [
     skills: [
       'MySQL',
       'PostgreSQL',
+      'Supabase (Auth, RLS, Storage)',
       'Firebase Firestore',
       'Relational Schema Design',
       'CRUD Operations'
@@ -124,6 +131,99 @@ export const skillsData: SkillCategory[] = [
 ];
 
 export const projectsData: Project[] = [
+  {
+    id: 'honyaki-authentic-sushi',
+    title: 'HONYAKI',
+    subtitle: 'Restaurant Ordering, Reservations & Operations Platform',
+    category: 'Full-Stack',
+    status: 'Completed Prototype',
+    description:
+      'A live, demo-safe restaurant platform for Honyaki Authentic Sushi Valencia featuring a digital menu, cart and checkout, table reservations, catering inquiries, order tracking, customer accounts, and a Supabase-backed admin dashboard.',
+    longDescription:
+      'HONYAKI is a complete restaurant web platform built for Honyaki Authentic Sushi Valencia in Bukidnon. The public experience covers the full guest journey: an editorial dark-themed homepage, a searchable digital menu with dish variants and add-ons, a persistent cart with voucher validation, multi-mode checkout for dine-in, pickup, and delivery, table reservation requests, catering and party-platter inquiries, order tracking by order number, and customer account pages. Behind it sits a role-aware operations dashboard for orders, menu management, inventory movements, reservations, catering quotations, promotions, business reports, and restaurant settings. The deployed build runs in a centralized demo mode that keeps the entire interface explorable while safely intercepting real transactions, making it suitable for client review without processing live orders or payments.',
+    problemSolved:
+      'Independent restaurants often juggle menu updates, reservations, catering inquiries, and order status across social media messages and phone calls. HONYAKI centralizes the guest-facing experience and the staff workflow into one responsive platform, while demo mode protects the client during evaluation by preventing unintended transactions.',
+    keyFeatures: [
+      'Searchable digital menu with categories, variants, add-ons, dietary tags, and live stock indicators',
+      'Persistent cart with quantity controls, voucher validation, and dine-in, pickup, or delivery checkout',
+      'Table reservation requests with date, time slot, guest count, occasion, seating, and special requests',
+      'Catering and party-platter inquiry flow with event details, budget range, and quotation status',
+      'Order tracking by order number plus customer account pages for orders and reservations',
+      'Supabase Auth + PostgreSQL RLS admin dashboard for orders, menu, inventory, reservations, catering, promotions, reports, and settings',
+      'Centralized demo-mode guard that blocks real transactions while keeping the full interface explorable',
+      'Mobile-first dark UI with serif display typography, motion, accessible forms, and restaurant SEO schema'
+    ],
+    techStack: [
+      'React 19',
+      'TypeScript',
+      'Vite',
+      'Tailwind CSS v4',
+      'Supabase (Auth, PostgreSQL, RLS, Storage)',
+      'Motion',
+      'Lucide React',
+      'Vercel'
+    ],
+    image: projectHonyakiHome,
+    githubUrl: 'https://github.com/jaspheraruta-a11y/honyaki_authentic_sushiDemo',
+    liveUrl: 'https://honyakiauthenticsushi.vercel.app/',
+    isFeatured: true,
+    role: 'Full-Stack Developer & UI/UX',
+    timeline: 'Demo Build · Live on Vercel',
+    architectureHighlights: [
+      'Hash-based SPA route dispatcher keeps the app deployable on static Vercel hosting without server rewrite rules',
+      'Supabase Auth and PostgreSQL Row Level Security enforce staff and admin permissions; the UI never makes authorization decisions alone',
+      'Centralized demo-mode context intercepts cart, checkout, reservation, and catering mutations before they reach Supabase or local storage',
+      'LocalStorage-backed store fallback keeps the demo fully explorable when cloud credentials are absent',
+      'Normalized schema covers menu items, variants, add-ons, orders, order items, reservations, catering, inventory movements, promotions, and settings',
+      'Order workflow automatically restores stock when an order is cancelled or rejected'
+    ],
+    proofMedia: [
+      {
+        id: 'honyaki-proof-home',
+        title: 'Live Homepage & Brand Experience',
+        type: 'image',
+        url: projectHonyakiHome,
+        category: 'Proof of Work',
+        badge: 'Live Homepage',
+        filename: 'project_honyaki_home.png',
+        fileSize: '429 KB',
+        caption: 'Deployed Honyaki homepage showing the editorial dark theme, signature platter hero, service options, operating hours, and clear demo-mode notice.'
+      },
+      {
+        id: 'honyaki-proof-menu',
+        title: 'Digital Menu with Search, Categories & Filters',
+        type: 'image',
+        url: projectHonyakiMenu,
+        category: 'Proof of Work',
+        badge: 'Digital Menu',
+        filename: 'project_honyaki_menu.png',
+        fileSize: '717 KB',
+        caption: 'Menu page with live search, category tabs, featured-first sorting, stock filter, and priced dish cards for nigiri, maki, ramen, and platters.'
+      },
+      {
+        id: 'honyaki-proof-reservations',
+        title: 'Table Reservation Request Flow',
+        type: 'image',
+        url: projectHonyakiReservations,
+        category: 'Proof of Work',
+        badge: 'Reservations',
+        filename: 'project_honyaki_reservations.png',
+        fileSize: '107 KB',
+        caption: 'Reservation form capturing guest details, requested date and time slot, party size, occasion, seating preference, and special requests.'
+      },
+      {
+        id: 'honyaki-proof-admin',
+        title: 'Staff Management Dashboard & Operations Overview',
+        type: 'image',
+        url: projectHonyakiAdmin,
+        category: 'Proof of Work',
+        badge: 'Admin Dashboard',
+        filename: 'project_honyaki_admin.png',
+        fileSize: '64 KB',
+        caption: 'Staff portal overview with daily sales metrics, pending kitchen orders, reservations, low-stock warnings, daily checklist, and CSV export controls.'
+      }
+    ]
+  },
   {
     id: 'fire-smart',
     title: 'FIRE-SMART',
@@ -621,6 +721,15 @@ export const achievementsData: AchievementItem[] = [
     date: 'June 2026',
     description:
       'Awarded 2nd Place and Plaque of Appreciation for presenting the FIRE-SMART IoT fire detection and alert system at the ICT EXPO (Valencia Goes Digital, Robinsons Valencia).'
+  },
+  {
+    id: 'ach-honyaki',
+    title: 'Honyaki Authentic Sushi — Live Restaurant Platform Demo',
+    category: 'Academic & Systems',
+    organization: 'Client-Style Full-Stack Demo · Vercel',
+    date: 'Live Deployment',
+    description:
+      'Designed and deployed a complete restaurant ordering, reservation, catering, and admin operations platform with React 19, Supabase, and PostgreSQL RLS, including a demo-safe transaction guard for client review.'
   },
   {
     id: 'ach-hotel-sys',
